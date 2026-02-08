@@ -1,0 +1,118 @@
+---
+title: "Lab 1: Intro to R"
+author: "Ramde Guibril"
+date: "`r Sys.Date()`"
+output: openintro::lab_report
+
+---
+
+```{r load-packages, message=FALSE}
+library(tidyverse)
+library(openintro)
+```
+
+### Exercise 1
+
+```{r view-girls-counts}
+data('arbuthnot', package='openintro')
+arbuthnot$girls
+```
+
+
+### Exercise 2
+
+Insert any text here.
+
+answer: The number of girls baptized generally increases over time, with 
+noticeable year to year variability
+
+```{r trend-girls}
+# Insert code for Exercise 2 here
+ggplot(data = arbuthnot, aes(x =year, y = girls )) + geom_line()
+# The number of girls baptized generally increases over time, with noticeable 
+#year to year variability
+arbuthnot <- arbuthnot %>%
+  mutate(total = boys + girls)
+ggplot(data = arbuthnot, aes(x = year, y = total)) + 
+  geom_line()
+arbuthnot <- arbuthnot %>%
+  mutate(boy_to_girl_ratio = boys / girls)
+arbuthnot <- arbuthnot %>%
+  mutate(boy_ratio = boys / total)
+```
+
+
+### Exercise 3
+
+Insert any text here.
+answer: The proportion of boys remains consistently above 0.5, indicating
+that more boys than girls were baptized in most years.
+
+```{r plot-prop-boys-arbuthnot}
+# Insert code for Exercise 3 here
+arbuthnot <- arbuthnot %>%
+  mutate(more_boys = boys > girls)
+ggplot(data = arbuthnot, aes(x = year, y = boy_ratio)) +
+  geom_line()
+```
+
+
+### Exercise 4
+
+Insert any text here.
+answer:
+the year include are 1940 and up
+the dimenssion of the data is 63 rows
+the variable are year, boys, girls
+
+```{r dim-present}
+# Insert code for Exercise 4 here
+glimpse(present)
+data('present', package='openintro')
+arbuthnot %>%
+  summarize(min = min(boys), max = max(boys))
+```
+
+
+### Exercise 5
+
+Insert any text here.
+Birth counts in present dataset are much larger, reflecting population growth over time.
+
+```{r count-compare}
+# Insert code for Exercise 5 here
+data('present', package='openintro')
+glimpse(present)
+```
+
+
+### Exercise 6
+
+Insert any text here.
+base on the graph the ratio decrease over time
+more girls being born than boys
+
+```{r plot-prop-boys-present}
+# Insert code for Exercise 6 here
+present = present %>%
+  mutate(total = boys + girls,
+         boy_ratio = boys / total)
+
+ggplot(present, aes(x = year, y = boy_ratio)) +
+  geom_line()
+```
+
+
+### Exercise 7
+
+Insert any text here.
+answer: the highest total number of birth in the USA occured in 1961 with a total of 4268326 birth
+
+```{r find-max-total}
+# Insert code for Exercise 7 here
+present %>%
+  mutate(total = boys + girls) %>%
+  arrange(desc(total))
+  
+```
+
